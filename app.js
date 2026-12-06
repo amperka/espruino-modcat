@@ -5,6 +5,7 @@ import { access, readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import path from 'node:path';
+import { pipeline } from 'node:stream';
 
 const __dirname = import.meta.dirname;
 const PORT = 3001;
@@ -102,7 +103,7 @@ const serveFile = async (res, filePath) => {
     'Content-Type': getContentType(filePath)
   });
 
-  createReadStream(filePath).pipe(res);
+  pipeline(createReadStream(filePath), res, () => {});
 };
 
 const handleBoardsJson = async (res) => {
