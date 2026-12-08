@@ -103,7 +103,11 @@ const serveFile = async (res, filePath) => {
     'Content-Type': getContentType(filePath)
   });
 
-  pipeline(createReadStream(filePath), res, () => {});
+  pipeline(createReadStream(filePath), res, (error) => {
+    if (error) {
+      console.error('Failed to send file:', filePath, error);
+    }
+  });
 };
 
 const handleBoardsJson = async (res) => {
