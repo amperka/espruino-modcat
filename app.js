@@ -106,6 +106,14 @@ const serveFile = async (res, filePath) => {
   pipeline(createReadStream(filePath), res, (error) => {
     if (error) {
       console.error('Failed to send file:', filePath, error);
+
+      if (!res.headersSent) {
+        send(res, 500, 'Internal Server Error', {
+          'Content-Type': MIME_TYPES['.txt']
+        });
+      } else if (!res.destroyed) {
+        res.destroy(error);
+      }
     }
   });
 };
