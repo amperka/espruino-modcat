@@ -14,7 +14,7 @@ RUN npm ci --no-audit --no-fund
 COPY modules/ ./modules/
 RUN npm run build
 
-FROM docker.angie.software/angie:1.12.6-minimal
+FROM docker.angie.software/angie:1.12.8-minimal
 
 LABEL org.opencontainers.image.title="js.amperka.ru" \
       org.opencontainers.image.description="Espruino module catalog: modules, board json and firmware binaries" \
